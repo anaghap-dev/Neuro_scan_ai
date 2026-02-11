@@ -248,10 +248,10 @@ export default function AssessmentPage() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900 mb-4">Assessment Not Found</h1>
+          <h1 className="text-2xl font-bold text-slate-900 mb-4">Assessment Not Found</h1>
           <button
             onClick={() => navigate('/dashboard')}
-            className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700"
+            className="bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700"
           >
             Return to Dashboard
           </button>
@@ -443,11 +443,11 @@ export default function AssessmentPage() {
       case 'continue':
         return (
           <div className="text-center">
-            <p className="text-lg text-gray-700 mb-6">{currentQ.question}</p>
-            <p className="text-gray-600 mb-8">{(currentQ as any).instruction || currentQ.question}</p>
+            <p className="text-lg text-slate-600 mb-6">{currentQ.question}</p>
+            <p className="text-slate-500 mb-8">{(currentQ as any).instruction || currentQ.question}</p>
             <button
               onClick={nextQuestion}
-              className="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 font-medium"
+              className="bg-indigo-600 text-white px-8 py-3 rounded-lg hover:bg-indigo-700 font-medium"
             >
               Continue
             </button>
@@ -457,10 +457,10 @@ export default function AssessmentPage() {
       case 'text':
         return (
           <div>
-            <p className="text-lg text-gray-700 mb-4">{currentQ.question}</p>
-            <p className="text-gray-600 mb-6">{(currentQ as any).instruction || currentQ.question}</p>
+            <p className="text-lg text-slate-600 mb-4">{currentQ.question}</p>
+            <p className="text-slate-500 mb-6">{(currentQ as any).instruction || currentQ.question}</p>
             <textarea
-              className="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full p-4 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
               rows={4}
                   placeholder={(currentQ as any).placeholder}
               onChange={(e) => handleResponse(e.target.value)}
@@ -471,11 +471,11 @@ export default function AssessmentPage() {
       case 'date':
         return (
           <div>
-            <p className="text-lg text-gray-700 mb-4">{currentQ.question}</p>
-            <p className="text-gray-600 mb-6">{(currentQ as any).instruction || currentQ.question}</p>
+            <p className="text-lg text-slate-600 mb-4">{currentQ.question}</p>
+            <p className="text-slate-500 mb-6">{(currentQ as any).instruction || currentQ.question}</p>
             <input
               type="date"
-              className="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full p-4 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
               onChange={(e) => handleResponse(e.target.value)}
             />
           </div>
@@ -484,15 +484,15 @@ export default function AssessmentPage() {
       case 'timed_text':
         return (
           <div>
-            <p className="text-lg text-gray-700 mb-4">{currentQ.question}</p>
-            <p className="text-gray-600 mb-6">{(currentQ as any).instruction || currentQ.question}</p>
+            <p className="text-lg text-slate-600 mb-4">{currentQ.question}</p>
+            <p className="text-slate-500 mb-6">{(currentQ as any).instruction || currentQ.question}</p>
             {timeRemaining !== null && (
               <div className="text-center mb-4">
-                <div className="text-2xl font-bold text-blue-600">{timeRemaining}s</div>
+                <div className="text-2xl font-bold text-indigo-600">{timeRemaining}s</div>
               </div>
             )}
             <textarea
-              className="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full p-4 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
               rows={4}
               placeholder="Type your answers here..."
               onChange={(e) => handleResponse(e.target.value)}
@@ -501,7 +501,7 @@ export default function AssessmentPage() {
             {timeRemaining === null && (
               <button
                 onClick={() => startTimer((currentQ as any).timeLimit || 60)}
-                className="mt-4 bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700"
+                className="mt-4 bg-emerald-600 text-white px-6 py-3 rounded-lg hover:bg-emerald-700"
               >
                 Start Timer
               </button>
@@ -512,18 +512,18 @@ export default function AssessmentPage() {
       case 'radio':
         return (
           <div>
-            <p className="text-lg text-gray-700 mb-6">{currentQ.question}</p>
+            <p className="text-lg text-slate-600 mb-6">{currentQ.question}</p>
             <div className="space-y-3">
               {(currentQ as any).options?.map((option: string, index: number) => (
-                <label key={index} className="flex items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+                <label key={index} className="flex items-center p-4 border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer">
                   <input
                     type="radio"
                     name={`question-${currentQ.id}`}
                     value={option}
                     onChange={(e) => handleResponse(e.target.value)}
-                    className="mr-3 text-blue-600"
+                    className="mr-3 text-indigo-600"
                   />
-                  <span className="text-gray-700">{option}</span>
+                  <span className="text-slate-600">{option}</span>
                 </label>
               ))}
             </div>
@@ -609,11 +609,11 @@ export default function AssessmentPage() {
       case 'walking_test':
         return (
           <div className="text-center">
-            <p className="text-lg text-gray-700 mb-4">{currentQ.question}</p>
-            <p className="text-gray-600 mb-8">{(currentQ as any).instruction || currentQ.question}</p>
+            <p className="text-lg text-slate-600 mb-4">{currentQ.question}</p>
+            <p className="text-slate-500 mb-8">{(currentQ as any).instruction || currentQ.question}</p>
             <div className="bg-gray-100 p-8 rounded-lg mb-6">
-              <p className="text-gray-600">Walking test simulation would appear here</p>
-              <p className="text-sm text-gray-500 mt-2">
+              <p className="text-slate-500">Walking test simulation would appear here</p>
+              <p className="text-sm text-slate-400 mt-2">
                 This would use device accelerometer and gyroscope to analyze gait patterns
               </p>
             </div>
@@ -630,7 +630,7 @@ export default function AssessmentPage() {
                 });
                 nextQuestion();
               }}
-              className="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 font-medium"
+              className="bg-indigo-600 text-white px-8 py-3 rounded-lg hover:bg-indigo-700 font-medium"
             >
               Complete Test
             </button>
@@ -789,41 +789,41 @@ export default function AssessmentPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
+    <div className="min-h-screen bg-slate-50 py-8">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-8">
           <button
             onClick={() => navigate('/dashboard')}
-            className="flex items-center text-gray-600 hover:text-gray-800 mb-4"
+            className="flex items-center text-slate-500 hover:text-slate-700 mb-4"
           >
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back to Dashboard
           </button>
           
           <div className="flex items-center space-x-4 mb-4">
-            <div className="p-3 bg-blue-100 rounded-lg">
-              <Icon className="h-8 w-8 text-blue-600" />
+            <div className="p-3 bg-indigo-50 rounded-lg">
+              <Icon className="h-8 w-8 text-indigo-600" />
             </div>
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">{assessment.name}</h1>
-              <p className="text-gray-600">{assessment.description}</p>
+              <h1 className="text-3xl font-bold text-slate-900">{assessment.name}</h1>
+              <p className="text-slate-500">{assessment.description}</p>
             </div>
           </div>
 
           {/* Progress Bar */}
           <div className="bg-gray-200 rounded-full h-3 mb-4">
             <div
-              className="bg-blue-600 h-3 rounded-full transition-all duration-300"
+              className="bg-indigo-600 h-3 rounded-full transition-all duration-300"
               style={{ width: `${((currentQuestion + 1) / assessment.questions.length) * 100}%` }}
             />
           </div>
           
           <div className="flex justify-between items-center">
-            <span className="text-sm text-gray-600">
+            <span className="text-sm text-slate-500">
               Question {currentQuestion + 1} of {assessment.questions.length}
             </span>
-            <div className="flex items-center space-x-2 text-sm text-gray-600">
+            <div className="flex items-center space-x-2 text-sm text-slate-500">
               <Clock className="h-4 w-4" />
               <span>Est. {Math.ceil((assessment.questions.length - currentQuestion) * 2)} min remaining</span>
             </div>
@@ -839,7 +839,7 @@ export default function AssessmentPage() {
               <button
                 onClick={() => setCurrentQuestion(Math.max(0, currentQuestion - 1))}
                 disabled={currentQuestion === 0}
-                className="flex items-center px-6 py-3 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex items-center px-6 py-3 border border-slate-300 rounded-lg text-slate-600 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <ArrowLeft className="h-4 w-4 mr-2" />
                 Previous
@@ -848,7 +848,7 @@ export default function AssessmentPage() {
               <button
                 onClick={nextQuestion}
                 disabled={!responses[currentQ.id]}
-                className="flex items-center bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex items-center bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isLastQuestion ? 'Complete Assessment' : 'Next'}
                 <ArrowRight className="h-4 w-4 ml-2" />

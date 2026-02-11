@@ -15,15 +15,15 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="bg-white shadow-lg border-b-4 border-blue-600">
+    <nav className="bg-white border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-20">
+        <div className="flex justify-between h-16">
           <div className="flex items-center">
             <Link to="/" className="flex items-center space-x-3">
-              <Brain className="h-10 w-10 text-blue-600" />
+              <Brain className="h-9 w-9 text-indigo-700" />
               <div className="flex flex-col">
-                <span className="text-2xl font-bold text-gray-900">MediPredict</span>
-                <span className="text-sm text-blue-600 font-medium">Neuro AI</span>
+                <span className="text-xl font-semibold text-slate-900">MediPredict</span>
+                <span className="text-xs text-cyan-600 font-medium tracking-wide">Neuro AI</span>
               </div>
             </Link>
           </div>
@@ -35,31 +35,31 @@ export default function Navbar() {
                 {/* Check if user is doctor or patient */}
                 {user?.role === 'doctor' ? (
                   <>
-                    <Link to="/doctor-dashboard" className="text-gray-700 hover:text-blue-600 font-medium text-lg transition-colors">
+                    <Link to="/doctor-dashboard" className="text-slate-600 hover:text-indigo-600 font-medium transition-colors">
                       Doctor Dashboard
                     </Link>
-                    <Link to="/education" className="text-gray-700 hover:text-blue-600 font-medium text-lg transition-colors">
+                    <Link to="/education" className="text-slate-600 hover:text-indigo-600 font-medium transition-colors">
                       Education
                     </Link>
                   </>
                 ) : (
                   <>
-                    <Link to="/patient-dashboard" className="text-gray-700 hover:text-blue-600 font-medium text-lg transition-colors">
+                    <Link to="/patient-dashboard" className="text-slate-600 hover:text-indigo-600 font-medium transition-colors">
                       Patient Dashboard
                     </Link>
-                    <Link to="/education" className="text-gray-700 hover:text-blue-600 font-medium text-lg transition-colors">
+                    <Link to="/education" className="text-slate-600 hover:text-indigo-600 font-medium transition-colors">
                       Education
                     </Link>
                   </>
                 )}
                 <div className="flex items-center space-x-4">
                   <div className="flex items-center space-x-2">
-                    <User className="h-5 w-5 text-gray-600" />
-                    <span className="text-gray-700 font-medium">{user.name}</span>
+                    <User className="h-5 w-5 text-slate-500" />
+                    <span className="text-slate-700 font-medium">{user.name}</span>
                   </div>
                   <button
                     onClick={handleLogout}
-                    className="flex items-center space-x-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+                    className="flex items-center space-x-2 bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors"
                   >
                     <LogOut className="h-4 w-4" />
                     <span>Logout</span>
@@ -68,16 +68,16 @@ export default function Navbar() {
               </>
             ) : (
               <>
-                <Link to="/education" className="text-gray-700 hover:text-blue-600 font-medium text-lg transition-colors">
+                <Link to="/education" className="text-slate-600 hover:text-indigo-600 font-medium transition-colors">
                   Education
                 </Link>
-                <Link to="/patient-login" className="text-green-600 hover:text-green-800 font-medium text-lg transition-colors">
+                <Link to="/patient-login" className="text-slate-600 hover:text-indigo-600 font-medium transition-colors">
                   Patient Login
                 </Link>
-                <Link to="/doctor-login" className="text-blue-600 hover:text-blue-800 font-medium text-lg transition-colors">
+                <Link to="/doctor-login" className="text-slate-600 hover:text-indigo-600 font-medium transition-colors">
                   Doctor Login
                 </Link>
-                <Link to="/register" className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                <Link to="/register" className="bg-indigo-600 text-white px-5 py-2.5 rounded-lg hover:bg-indigo-700 transition-colors font-medium text-sm">
                   Get Started
                 </Link>
               </>
@@ -88,7 +88,7 @@ export default function Navbar() {
           <div className="md:hidden flex items-center">
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="text-gray-700 hover:text-blue-600 p-2"
+              className="text-slate-600 hover:text-indigo-600 p-2"
             >
               {isOpen ? <X className="h-8 w-8" /> : <Menu className="h-8 w-8" />}
             </button>
@@ -101,22 +101,22 @@ export default function Navbar() {
             {user ? (
               <div className="space-y-4">
                 <div className="flex items-center space-x-2 px-4 py-2">
-                  <User className="h-5 w-5 text-gray-600" />
-                  <span className="text-gray-700 font-medium">{user.name}</span>
+                  <User className="h-5 w-5 text-slate-500" />
+                  <span className="text-slate-700 font-medium">{user.name}</span>
                 </div>
                 {/* Check if user is doctor or patient */}
                 {user?.role === 'doctor' ? (
                   <>
                     <Link
                       to="/doctor-dashboard"
-                      className="block px-4 py-3 text-lg font-medium text-gray-700 hover:text-blue-600"
+                      className="block px-4 py-3 text-lg font-medium text-slate-600 hover:text-indigo-600"
                       onClick={() => setIsOpen(false)}
                     >
                       Doctor Dashboard
                     </Link>
                     <Link
                       to="/education"
-                      className="block px-4 py-3 text-lg font-medium text-gray-700 hover:text-blue-600"
+                      className="block px-4 py-3 text-lg font-medium text-slate-600 hover:text-indigo-600"
                       onClick={() => setIsOpen(false)}
                     >
                       Education
@@ -126,14 +126,14 @@ export default function Navbar() {
                   <>
                     <Link
                       to="/patient-dashboard"
-                      className="block px-4 py-3 text-lg font-medium text-gray-700 hover:text-blue-600"
+                      className="block px-4 py-3 text-lg font-medium text-slate-600 hover:text-indigo-600"
                       onClick={() => setIsOpen(false)}
                     >
                       Patient Dashboard
                     </Link>
                     <Link
                       to="/education"
-                      className="block px-4 py-3 text-lg font-medium text-gray-700 hover:text-blue-600"
+                      className="block px-4 py-3 text-lg font-medium text-slate-600 hover:text-indigo-600"
                       onClick={() => setIsOpen(false)}
                     >
                       Education
@@ -142,7 +142,7 @@ export default function Navbar() {
                 )}
                 <button
                   onClick={handleLogout}
-                  className="w-full text-left px-4 py-3 text-lg font-medium text-red-600 hover:text-red-800"
+                  className="w-full text-left px-4 py-3 text-lg font-medium text-rose-600 hover:text-rose-700"
                 >
                   Logout
                 </button>
@@ -151,28 +151,28 @@ export default function Navbar() {
               <div className="space-y-4">
                 <Link
                   to="/education"
-                  className="block px-4 py-3 text-lg font-medium text-gray-700 hover:text-blue-600"
+                  className="block px-4 py-3 text-lg font-medium text-slate-600 hover:text-indigo-600"
                   onClick={() => setIsOpen(false)}
                 >
                   Education
                 </Link>
                 <Link
                   to="/patient-login"
-                  className="block px-4 py-3 text-lg font-medium text-green-600 hover:text-green-800"
+                  className="block px-4 py-3 text-lg font-medium text-slate-600 hover:text-indigo-600"
                   onClick={() => setIsOpen(false)}
                 >
                   Patient Login
                 </Link>
                 <Link
                   to="/doctor-login"
-                  className="block px-4 py-3 text-lg font-medium text-blue-600 hover:text-blue-800"
+                  className="block px-4 py-3 text-lg font-medium text-slate-600 hover:text-indigo-600"
                   onClick={() => setIsOpen(false)}
                 >
                   Doctor Login
                 </Link>
                 <Link
                   to="/register"
-                  className="block mx-4 mt-2 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium text-center"
+                  className="block mx-4 mt-2 bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700 transition-colors font-medium text-center"
                   onClick={() => setIsOpen(false)}
                 >
                   Get Started

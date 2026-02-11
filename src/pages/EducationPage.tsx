@@ -8,7 +8,7 @@ const conditions = [
     icon: Brain,
     description: 'Progressive brain disorder affecting memory, thinking, and behavior',
     prevalence: '6.5 million Americans',
-    color: 'blue',
+    color: 'indigo',
     symptoms: [
       'Memory loss that disrupts daily life',
       'Challenges in planning or solving problems',
@@ -37,7 +37,7 @@ const conditions = [
     icon: Activity,
     description: 'Progressive nervous system disorder affecting movement',
     prevalence: '1 million Americans',
-    color: 'teal',
+    color: 'cyan',
     symptoms: [
       'Tremor, usually in hands',
       'Slowed movement (bradykinesia)',
@@ -66,7 +66,7 @@ const conditions = [
     icon: Heart,
     description: 'Brain attack caused by interrupted blood supply',
     prevalence: '795,000 Americans annually',
-    color: 'red',
+    color: 'rose',
     symptoms: [
       'Sudden numbness or weakness',
       'Confusion or trouble speaking',
@@ -95,7 +95,7 @@ const conditions = [
     icon: Brain,
     description: 'Neurological disorder causing recurrent seizures',
     prevalence: '3.4 million Americans',
-    color: 'purple',
+    color: 'sky',
     symptoms: [
       'Temporary confusion',
       'Staring spells',
@@ -180,49 +180,49 @@ export default function EducationPage() {
 
   const getColorClasses = (color: string) => {
     const colors = {
-      blue: 'border-blue-200 bg-blue-50 text-blue-800',
-      teal: 'border-teal-200 bg-teal-50 text-teal-800',
-      red: 'border-red-200 bg-red-50 text-red-800',
-      purple: 'border-purple-200 bg-purple-50 text-purple-800'
+      indigo: 'border-indigo-200 bg-indigo-50 text-indigo-800',
+      cyan: 'border-cyan-200 bg-cyan-50 text-cyan-800',
+      rose: 'border-rose-200 bg-rose-50 text-rose-800',
+      sky: 'border-sky-200 bg-sky-50 text-sky-800'
     };
-    return colors[color as keyof typeof colors] || colors.blue;
+    return colors[color as keyof typeof colors] || colors.indigo;
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
+    <div className="min-h-screen bg-slate-50 py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">
+        <div className="text-center mb-16">
+          <h1 className="text-4xl font-semibold text-slate-900 mb-4">
             Neurological Health Education
           </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Learn about neurological conditions, symptoms, risk factors, and prevention strategies 
+          <p className="text-lg text-slate-500 max-w-3xl mx-auto">
+            Learn about neurological conditions, symptoms, risk factors, and prevention strategies
             to make informed decisions about your brain health.
           </p>
         </div>
 
         {/* Brain Health Tips */}
-        <div className="mb-16">
-          <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">
+        <div className="mb-20">
+          <h2 className="text-2xl font-semibold text-slate-900 mb-8 text-center">
             Maintaining Brain Health
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {tips.map((tip, index) => {
               const Icon = tip.icon;
               return (
-                <div key={index} className="bg-white rounded-xl shadow-sm border p-6 hover:shadow-lg transition-shadow">
+                <div key={index} className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 hover:shadow-md transition-shadow">
                   <div className="text-center mb-4">
-                    <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-4">
-                      <Icon className="h-8 w-8 text-blue-600" />
+                    <div className="inline-flex items-center justify-center w-14 h-14 bg-indigo-50 rounded-xl mb-4">
+                      <Icon className="h-7 w-7 text-indigo-600" />
                     </div>
-                    <h3 className="text-xl font-semibold text-gray-900 mb-2">{tip.title}</h3>
-                    <p className="text-gray-600 text-sm">{tip.description}</p>
+                    <h3 className="text-lg font-medium text-slate-900 mb-2">{tip.title}</h3>
+                    <p className="text-slate-500 text-sm">{tip.description}</p>
                   </div>
                   <ul className="space-y-2">
                     {tip.tips.map((tipItem, tipIndex) => (
-                      <li key={tipIndex} className="text-sm text-gray-700 flex items-start">
-                        <ArrowRight className="h-3 w-3 text-blue-600 mt-1 mr-2 flex-shrink-0" />
+                      <li key={tipIndex} className="text-sm text-slate-600 flex items-start">
+                        <ArrowRight className="h-3 w-3 text-indigo-500 mt-1 mr-2 flex-shrink-0" />
                         {tipItem}
                       </li>
                     ))}
@@ -234,51 +234,51 @@ export default function EducationPage() {
         </div>
 
         {/* Conditions Overview */}
-        <div className="mb-16">
-          <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">
+        <div className="mb-20">
+          <h2 className="text-2xl font-semibold text-slate-900 mb-8 text-center">
             Understanding Neurological Conditions
           </h2>
-          
+
           {/* Condition Selector */}
-          <div className="flex flex-wrap justify-center gap-4 mb-8">
+          <div className="flex flex-wrap justify-center gap-3 mb-8">
             {conditions.map((condition) => {
               const Icon = condition.icon;
               return (
                 <button
                   key={condition.id}
                   onClick={() => setSelectedCondition(condition)}
-                  className={`flex items-center space-x-3 px-6 py-3 rounded-lg border-2 transition-all ${
+                  className={`flex items-center space-x-2 px-5 py-2.5 rounded-lg border transition-all ${
                     selectedCondition.id === condition.id
                       ? getColorClasses(condition.color)
-                      : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300'
+                      : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
                   }`}
                 >
-                  <Icon className="h-5 w-5" />
-                  <span className="font-medium">{condition.name}</span>
+                  <Icon className="h-4 w-4" />
+                  <span className="font-medium text-sm">{condition.name}</span>
                 </button>
               );
             })}
           </div>
 
           {/* Selected Condition Details */}
-          <div className="bg-white rounded-xl shadow-sm border">
-            <div className="p-8 border-b">
+          <div className="bg-white rounded-xl shadow-sm border border-slate-200">
+            <div className="p-8 border-b border-slate-200">
               <div className="flex items-center space-x-4 mb-4">
                 <div className={`p-3 rounded-lg ${getColorClasses(selectedCondition.color)}`}>
-                  <selectedCondition.icon className="h-8 w-8" />
+                  <selectedCondition.icon className="h-7 w-7" />
                 </div>
                 <div>
-                  <h3 className="text-2xl font-bold text-gray-900">{selectedCondition.name}</h3>
-                  <p className="text-gray-600">{selectedCondition.description}</p>
+                  <h3 className="text-2xl font-semibold text-slate-900">{selectedCondition.name}</h3>
+                  <p className="text-slate-500">{selectedCondition.description}</p>
                 </div>
               </div>
-              <p className="text-sm text-gray-600">
-                <strong>Affects:</strong> {selectedCondition.prevalence}
+              <p className="text-sm text-slate-500">
+                <strong className="text-slate-700">Affects:</strong> {selectedCondition.prevalence}
               </p>
             </div>
 
             {/* Tabs */}
-            <div className="border-b">
+            <div className="border-b border-slate-200">
               <div className="flex space-x-8 px-8">
                 {[
                   { key: 'symptoms', label: 'Symptoms' },
@@ -288,10 +288,10 @@ export default function EducationPage() {
                   <button
                     key={tab.key}
                     onClick={() => setActiveTab(tab.key as typeof activeTab)}
-                    className={`py-4 px-2 border-b-2 font-medium transition-colors ${
+                    className={`py-4 px-2 border-b-2 font-medium text-sm transition-colors ${
                       activeTab === tab.key
-                        ? 'border-blue-600 text-blue-600'
-                        : 'border-transparent text-gray-500 hover:text-gray-700'
+                        ? 'border-indigo-600 text-indigo-600'
+                        : 'border-transparent text-slate-400 hover:text-slate-600'
                     }`}
                   >
                     {tab.label}
@@ -304,12 +304,12 @@ export default function EducationPage() {
             <div className="p-8">
               {activeTab === 'symptoms' && (
                 <div>
-                  <h4 className="text-xl font-semibold text-gray-900 mb-4">Common Symptoms</h4>
+                  <h4 className="text-lg font-medium text-slate-900 mb-4">Common Symptoms</h4>
                   <ul className="space-y-3">
                     {selectedCondition.symptoms.map((symptom, index) => (
                       <li key={index} className="flex items-start space-x-3">
-                        <ArrowRight className="h-4 w-4 text-blue-600 mt-1 flex-shrink-0" />
-                        <span className="text-gray-700">{symptom}</span>
+                        <ArrowRight className="h-4 w-4 text-indigo-500 mt-1 flex-shrink-0" />
+                        <span className="text-slate-600 text-sm">{symptom}</span>
                       </li>
                     ))}
                   </ul>
@@ -318,12 +318,12 @@ export default function EducationPage() {
 
               {activeTab === 'risk' && (
                 <div>
-                  <h4 className="text-xl font-semibold text-gray-900 mb-4">Risk Factors</h4>
+                  <h4 className="text-lg font-medium text-slate-900 mb-4">Risk Factors</h4>
                   <ul className="space-y-3">
                     {selectedCondition.riskFactors.map((factor, index) => (
                       <li key={index} className="flex items-start space-x-3">
-                        <ArrowRight className="h-4 w-4 text-orange-600 mt-1 flex-shrink-0" />
-                        <span className="text-gray-700">{factor}</span>
+                        <ArrowRight className="h-4 w-4 text-amber-500 mt-1 flex-shrink-0" />
+                        <span className="text-slate-600 text-sm">{factor}</span>
                       </li>
                     ))}
                   </ul>
@@ -332,12 +332,12 @@ export default function EducationPage() {
 
               {activeTab === 'prevention' && (
                 <div>
-                  <h4 className="text-xl font-semibold text-gray-900 mb-4">Prevention Strategies</h4>
+                  <h4 className="text-lg font-medium text-slate-900 mb-4">Prevention Strategies</h4>
                   <ul className="space-y-3">
                     {selectedCondition.prevention.map((strategy, index) => (
                       <li key={index} className="flex items-start space-x-3">
-                        <ArrowRight className="h-4 w-4 text-green-600 mt-1 flex-shrink-0" />
-                        <span className="text-gray-700">{strategy}</span>
+                        <ArrowRight className="h-4 w-4 text-emerald-500 mt-1 flex-shrink-0" />
+                        <span className="text-slate-600 text-sm">{strategy}</span>
                       </li>
                     ))}
                   </ul>
@@ -348,31 +348,31 @@ export default function EducationPage() {
         </div>
 
         {/* External Resources */}
-        <div className="mb-16">
-          <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">
+        <div className="mb-20">
+          <h2 className="text-2xl font-semibold text-slate-900 mb-8 text-center">
             Additional Resources
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
             {resources.map((resource, index) => (
-              <div key={index} className="bg-white rounded-xl shadow-sm border p-6 hover:shadow-lg transition-shadow">
+              <div key={index} className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 hover:shadow-md transition-shadow">
                 <div className="flex items-start justify-between mb-4">
                   <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">{resource.title}</h3>
-                    <p className="text-gray-600 text-sm mb-3">{resource.description}</p>
-                    <span className="inline-block px-3 py-1 bg-gray-100 text-gray-700 text-xs rounded-full">
+                    <h3 className="text-lg font-medium text-slate-900 mb-2">{resource.title}</h3>
+                    <p className="text-slate-500 text-sm mb-3">{resource.description}</p>
+                    <span className="inline-block px-3 py-1 bg-slate-100 text-slate-600 text-xs rounded-full">
                       {resource.category}
                     </span>
                   </div>
-                  <BookOpen className="h-6 w-6 text-gray-400 flex-shrink-0" />
+                  <BookOpen className="h-5 w-5 text-slate-300 flex-shrink-0" />
                 </div>
                 <a
                   href={resource.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium"
+                  className="inline-flex items-center text-indigo-600 hover:text-indigo-700 font-medium text-sm"
                 >
                   Visit Resource
-                  <ExternalLink className="h-4 w-4 ml-1" />
+                  <ExternalLink className="h-3.5 w-3.5 ml-1" />
                 </a>
               </div>
             ))}
@@ -380,14 +380,14 @@ export default function EducationPage() {
         </div>
 
         {/* Call to Action */}
-        <div className="bg-blue-600 rounded-xl text-white p-8 text-center">
-          <h2 className="text-2xl font-bold mb-4">Ready to Start Monitoring?</h2>
-          <p className="text-blue-100 mb-6 max-w-2xl mx-auto">
+        <div className="bg-indigo-900 rounded-xl text-white p-8 text-center">
+          <h2 className="text-2xl font-semibold mb-4">Ready to Start Monitoring?</h2>
+          <p className="text-indigo-200 mb-6 max-w-2xl mx-auto font-light">
             Use our AI-powered assessments to track your neurological health and get personalized insights.
           </p>
           <button
             onClick={() => window.location.href = '/register'}
-            className="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors"
+            className="bg-white text-indigo-900 px-8 py-3 rounded-lg font-medium hover:bg-indigo-50 transition-colors"
           >
             Start Your Assessment
           </button>

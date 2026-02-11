@@ -53,48 +53,48 @@ export default function DashboardPage() {
 
   const getColorClasses = (color: string) => {
     const colors = {
-      blue: 'bg-blue-50 border-blue-200 text-blue-800',
-      teal: 'bg-teal-50 border-teal-200 text-teal-800',
-      green: 'bg-green-50 border-green-200 text-green-800',
-      purple: 'bg-purple-50 border-purple-200 text-purple-800'
+      blue: 'bg-indigo-50 border-indigo-200 text-indigo-800',
+      teal: 'bg-cyan-50 border-cyan-200 text-cyan-800',
+      green: 'bg-emerald-50 border-emerald-200 text-emerald-800',
+      purple: 'bg-sky-50 border-sky-200 text-sky-800'
     };
     return colors[color as keyof typeof colors] || colors.blue;
   };
 
   const getRiskColor = (level: string) => {
     switch (level) {
-      case 'low': return 'text-green-600 bg-green-100';
-      case 'moderate': return 'text-yellow-600 bg-yellow-100';
-      case 'high': return 'text-red-600 bg-red-100';
-      default: return 'text-gray-600 bg-gray-100';
+      case 'low': return 'text-emerald-600 bg-emerald-100';
+      case 'moderate': return 'text-amber-600 bg-amber-100';
+      case 'high': return 'text-rose-600 bg-rose-100';
+      default: return 'text-slate-600 bg-slate-100';
     }
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
+    <div className="min-h-screen bg-slate-50 py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Welcome Header */}
         <div className="mb-8">
           <div className="flex justify-between items-start">
             <div>
-              <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">
+              <h1 className="text-3xl md:text-4xl font-semibold text-slate-900 mb-2">
                 Welcome back, {user?.name}
               </h1>
-              <p className="text-xl text-gray-600">
+              <p className="text-xl text-slate-500">
                 Monitor your neurological health with AI-powered assessments
               </p>
             </div>
             <div className="flex space-x-2">
               <button
                 onClick={() => setShowAnalytics(!showAnalytics)}
-                className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                className="flex items-center px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors"
               >
                 <BarChart3 className="h-4 w-4 mr-2" />
                 {showAnalytics ? 'Hide Analytics' : 'Show Analytics'}
               </button>
               <button
                 onClick={() => setShowAIInsights(!showAIInsights)}
-                className="flex items-center px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
+                className="flex items-center px-4 py-2 bg-cyan-600 text-white rounded-lg hover:bg-cyan-700 transition-colors"
               >
                 <Brain className="h-4 w-4 mr-2" />
                 {showAIInsights ? 'Hide AI Insights' : 'Show AI Insights'}
@@ -120,35 +120,35 @@ export default function DashboardPage() {
         {/* Quick Stats */}
         {results.length > 0 && (
           <div className="grid md:grid-cols-3 gap-6 mb-8">
-            <div className="bg-white p-6 rounded-xl shadow-sm border">
+            <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-gray-600">Total Assessments</p>
-                  <p className="text-3xl font-bold text-gray-900">{results.length}</p>
+                  <p className="text-sm font-medium text-slate-500">Total Assessments</p>
+                  <p className="text-3xl font-bold text-slate-900">{results.length}</p>
                 </div>
-                <CheckCircle2 className="h-12 w-12 text-green-500" />
+                <CheckCircle2 className="h-12 w-12 text-emerald-500" />
               </div>
             </div>
-            
-            <div className="bg-white p-6 rounded-xl shadow-sm border">
+
+            <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-gray-600">Latest Score</p>
-                  <p className="text-3xl font-bold text-gray-900">{results[0]?.score || 0}/100</p>
+                  <p className="text-sm font-medium text-slate-500">Latest Score</p>
+                  <p className="text-3xl font-bold text-slate-900">{results[0]?.score || 0}/100</p>
                 </div>
-                <TrendingUp className="h-12 w-12 text-blue-500" />
+                <TrendingUp className="h-12 w-12 text-indigo-500" />
               </div>
             </div>
-            
-            <div className="bg-white p-6 rounded-xl shadow-sm border">
+
+            <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-gray-600">Risk Level</p>
+                  <p className="text-sm font-medium text-slate-500">Risk Level</p>
                   <p className={`text-2xl font-bold capitalize ${getRiskColor(results[0]?.riskLevel || 'low').split(' ')[0]}`}>
                     {results[0]?.riskLevel || 'Low'}
                   </p>
                 </div>
-                <AlertCircle className="h-12 w-12 text-yellow-500" />
+                <AlertCircle className="h-12 w-12 text-amber-500" />
               </div>
             </div>
           </div>
@@ -157,8 +157,8 @@ export default function DashboardPage() {
         {/* Assessment Cards */}
         <div className="mb-8">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-bold text-gray-900">Available Assessments</h2>
-            <div className="flex items-center space-x-2 text-sm text-gray-600">
+            <h2 className="text-2xl font-semibold text-slate-900">Available Assessments</h2>
+            <div className="flex items-center space-x-2 text-sm text-slate-500">
               <Calendar className="h-4 w-4" />
               <span>Recommended: Weekly screening</span>
             </div>
@@ -170,7 +170,7 @@ export default function DashboardPage() {
               const latestResult = getLatestResult(assessment.id);
               
               return (
-                <div key={assessment.id} className="bg-white rounded-xl shadow-sm border hover:shadow-lg transition-shadow">
+                <div key={assessment.id} className="bg-white rounded-xl shadow-md border border-slate-200 hover:shadow-md transition-shadow">
                   <div className="p-6">
                     <div className="flex items-start justify-between mb-4">
                       <div className="flex items-center space-x-3">
@@ -178,8 +178,8 @@ export default function DashboardPage() {
                           <Icon className="h-6 w-6" />
                         </div>
                         <div>
-                          <h3 className="text-xl font-semibold text-gray-900">{assessment.name}</h3>
-                          <p className="text-sm text-gray-600">{assessment.duration}</p>
+                          <h3 className="text-xl font-semibold text-slate-900">{assessment.name}</h3>
+                          <p className="text-sm text-slate-500">{assessment.duration}</p>
                         </div>
                       </div>
                       {latestResult && (
@@ -189,13 +189,13 @@ export default function DashboardPage() {
                       )}
                     </div>
 
-                    <p className="text-gray-600 mb-4">{assessment.description}</p>
+                    <p className="text-slate-500 mb-4">{assessment.description}</p>
 
                     <div className="mb-4">
-                      <p className="text-sm font-medium text-gray-700 mb-2">Screens for:</p>
+                      <p className="text-sm font-medium text-slate-600 mb-2">Screens for:</p>
                       <div className="flex flex-wrap gap-2">
                         {assessment.conditions.map((condition) => (
-                          <span key={condition} className="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-full">
+                          <span key={condition} className="px-2 py-1 bg-slate-100 text-slate-600 text-xs rounded-full">
                             {condition}
                           </span>
                         ))}
@@ -203,16 +203,16 @@ export default function DashboardPage() {
                     </div>
 
                     {latestResult && (
-                      <div className="bg-gray-50 rounded-lg p-3 mb-4">
+                      <div className="bg-slate-50 rounded-lg p-3 mb-4">
                         <div className="flex justify-between items-center">
-                          <span className="text-sm text-gray-600">Last completed:</span>
-                          <span className="text-sm font-medium text-gray-900">
+                          <span className="text-sm text-slate-500">Last completed:</span>
+                          <span className="text-sm font-medium text-slate-900">
                             {new Date(latestResult.completedAt).toLocaleDateString()}
                           </span>
                         </div>
                         <div className="flex justify-between items-center">
-                          <span className="text-sm text-gray-600">Score:</span>
-                          <span className="text-sm font-medium text-gray-900">{latestResult.score}/100</span>
+                          <span className="text-sm text-slate-500">Score:</span>
+                          <span className="text-sm font-medium text-slate-900">{latestResult.score}/100</span>
                         </div>
                       </div>
                     )}
@@ -233,22 +233,22 @@ export default function DashboardPage() {
 
         {/* Recent Results */}
         {results.length > 0 && (
-          <div className="bg-white rounded-xl shadow-sm border">
-            <div className="p-6 border-b">
-              <h2 className="text-2xl font-bold text-gray-900">Recent Assessment Results</h2>
+          <div className="bg-white rounded-xl shadow-md border border-slate-200">
+            <div className="p-6 border-b border-slate-200">
+              <h2 className="text-2xl font-semibold text-slate-900">Recent Assessment Results</h2>
             </div>
             <div className="p-6">
               <div className="space-y-4">
                 {results.slice(0, 5).map((result) => (
-                  <div key={result.id} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                  <div key={result.id} className="flex items-center justify-between p-4 bg-slate-50 rounded-lg">
                     <div className="flex items-center space-x-4">
                       <div className={`w-3 h-3 rounded-full ${
-                        result.riskLevel === 'low' ? 'bg-green-500' :
-                        result.riskLevel === 'moderate' ? 'bg-yellow-500' : 'bg-red-500'
+                        result.riskLevel === 'low' ? 'bg-emerald-500' :
+                        result.riskLevel === 'moderate' ? 'bg-amber-500' : 'bg-rose-500'
                       }`}></div>
                       <div>
-                        <h3 className="font-medium text-gray-900 capitalize">{result.type} Assessment</h3>
-                        <p className="text-sm text-gray-600">
+                        <h3 className="font-medium text-slate-900 capitalize">{result.type} Assessment</h3>
+                        <p className="text-sm text-slate-500">
                           {new Date(result.completedAt).toLocaleDateString()} • Score: {result.score}/100
                         </p>
                       </div>
@@ -259,7 +259,7 @@ export default function DashboardPage() {
                       </span>
                       <Link
                         to={`/results/${result.id}`}
-                        className="text-blue-600 hover:text-blue-800 font-medium"
+                        className="text-indigo-600 hover:text-indigo-700 font-medium"
                       >
                         View Details
                       </Link>
@@ -272,15 +272,15 @@ export default function DashboardPage() {
         )}
 
         {/* Educational Resources */}
-        <div className="mt-8 bg-blue-600 rounded-xl text-white p-8">
+        <div className="mt-8 bg-indigo-900 rounded-xl text-white p-8">
           <div className="text-center">
-            <h2 className="text-2xl font-bold mb-4">Learn About Neurological Health</h2>
-            <p className="text-blue-100 mb-6 max-w-2xl mx-auto">
+            <h2 className="text-2xl font-semibold mb-4">Learn About Neurological Health</h2>
+            <p className="text-indigo-200 mb-6 max-w-2xl mx-auto">
               Access educational resources, latest research, and expert insights on maintaining brain health.
             </p>
             <Link
               to="/education"
-              className="inline-flex items-center bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors"
+              className="inline-flex items-center bg-white text-indigo-900 px-6 py-3 rounded-lg font-semibold hover:bg-indigo-50 transition-colors"
             >
               Explore Resources
               <ArrowRight className="ml-2 h-4 w-4" />

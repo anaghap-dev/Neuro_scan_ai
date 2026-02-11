@@ -37,40 +37,39 @@ export default function PatientLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-blue-50 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-slate-50 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-8">
         {/* Header */}
         <div className="text-center">
           <div className="flex justify-center">
-            <div className="p-3 bg-green-100 rounded-full">
-              <Heart className="h-12 w-12 text-green-600" />
+            <div className="p-3 bg-cyan-50 rounded-full">
+              <Heart className="h-10 w-10 text-cyan-600" />
             </div>
           </div>
-          <h2 className="mt-6 text-3xl font-bold text-gray-900">
-            Patient Portal Login
+          <h2 className="mt-6 text-3xl font-semibold text-slate-900">
+            Patient Portal
           </h2>
-          <p className="mt-2 text-sm text-gray-600">
+          <p className="mt-2 text-sm text-slate-500">
             Access your health dashboard and neurological assessments
           </p>
         </div>
 
         {/* Login Form */}
-        <div className="bg-white py-8 px-6 shadow-xl rounded-lg border border-gray-200">
+        <div className="bg-white py-8 px-6 shadow-sm rounded-xl border border-slate-200">
           <form className="space-y-6" onSubmit={handleSubmit}>
             {error && (
-              <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
+              <div className="bg-rose-50 border border-rose-200 text-rose-600 px-4 py-3 rounded-lg text-sm">
                 {error}
               </div>
             )}
 
-            {/* Email Field */}
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+              <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-2">
                 Email Address
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <User className="h-5 w-5 text-gray-400" />
+                  <User className="h-5 w-5 text-slate-400" />
                 </div>
                 <input
                   id="email"
@@ -79,20 +78,19 @@ export default function PatientLoginPage() {
                   required
                   value={formData.email}
                   onChange={handleChange}
-                  className="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                  className="block w-full pl-10 pr-3 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
                   placeholder="patient@email.com"
                 />
               </div>
             </div>
 
-            {/* Password Field */}
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
+              <label htmlFor="password" className="block text-sm font-medium text-slate-700 mb-2">
                 Password
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <Lock className="h-5 w-5 text-gray-400" />
+                  <Lock className="h-5 w-5 text-slate-400" />
                 </div>
                 <input
                   id="password"
@@ -101,7 +99,7 @@ export default function PatientLoginPage() {
                   required
                   value={formData.password}
                   onChange={handleChange}
-                  className="block w-full pl-10 pr-10 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                  className="block w-full pl-10 pr-10 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
                   placeholder="Enter your password"
                 />
                 <button
@@ -110,19 +108,18 @@ export default function PatientLoginPage() {
                   onClick={() => setShowPassword(!showPassword)}
                 >
                   {showPassword ? (
-                    <EyeOff className="h-5 w-5 text-gray-400 hover:text-gray-600" />
+                    <EyeOff className="h-5 w-5 text-slate-400 hover:text-slate-600" />
                   ) : (
-                    <Eye className="h-5 w-5 text-gray-400 hover:text-gray-600" />
+                    <Eye className="h-5 w-5 text-slate-400 hover:text-slate-600" />
                   )}
                 </button>
               </div>
             </div>
 
-            {/* Submit Button */}
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full flex justify-center py-3 px-4 rounded-lg text-sm font-medium text-white bg-cyan-600 hover:bg-cyan-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
               {isLoading ? (
                 <div className="flex items-center">
@@ -135,36 +132,30 @@ export default function PatientLoginPage() {
             </button>
           </form>
 
-          {/* Demo Credentials */}
-          <div className="mt-6 p-4 bg-green-50 rounded-lg">
-            <h3 className="text-sm font-medium text-green-900 mb-2">Demo Credentials:</h3>
-            <div className="text-xs text-green-800 space-y-1">
-              <div><strong>Email:</strong> patient@medipredict.com</div>
-              <div><strong>Password:</strong> patient123</div>
-            </div>
+          <div className="mt-6 p-3 bg-slate-50 rounded-lg border border-slate-200">
+            <p className="text-xs text-slate-400 text-center">
+              Demo mode — use any email and password to sign in
+            </p>
           </div>
 
-          {/* Links */}
-          <div className="mt-6 text-center">
-            <div className="text-sm text-gray-600">
+          <div className="mt-6 text-center space-y-2">
+            <div className="text-sm text-slate-500">
               Are you a doctor?{' '}
-              <Link to="/doctor-login" className="font-medium text-blue-600 hover:text-blue-500">
+              <Link to="/doctor-login" className="font-medium text-indigo-600 hover:text-indigo-700">
                 Doctor Login
               </Link>
             </div>
-            <div className="text-sm text-gray-600 mt-2">
+            <div className="text-sm text-slate-500">
               Don't have an account?{' '}
-              <Link to="/register" className="font-medium text-green-600 hover:text-green-500">
+              <Link to="/register" className="font-medium text-cyan-600 hover:text-cyan-700">
                 Create Account
               </Link>
             </div>
           </div>
         </div>
 
-        {/* Footer */}
-        <div className="text-center text-xs text-gray-500">
-          <p>MediPredict Neuro AI - Patient Portal</p>
-          <p>Your health, our priority</p>
+        <div className="text-center text-xs text-slate-400">
+          <p>MediPredict Neuro AI — Patient Portal</p>
         </div>
       </div>
     </div>
