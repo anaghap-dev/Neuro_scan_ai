@@ -330,10 +330,7 @@ export default function PatientDashboard() {
 
             {showDoctorConsultation && (
               <div className="border-t pt-6">
-                <DoctorSuggestionSystem 
-                  patientResults={results}
-                  uploadedScans={uploadedScans}
-                />
+                <DoctorSuggestionSystem />
               </div>
             )}
           </div>
