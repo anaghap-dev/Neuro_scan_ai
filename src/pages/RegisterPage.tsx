@@ -56,8 +56,8 @@ export default function RegisterPage() {
     <div className="min-h-screen bg-slate-50 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-8">
         <div className="text-center">
-          <h2 className="text-3xl font-semibold text-slate-900 mb-2">Create Your Account</h2>
-          <p className="text-slate-500">Start your neurological health journey today</p>
+          <h2 className="text-3xl font-semibold text-slate-900 mb-2">Set Up Your Profile</h2>
+          <p className="text-slate-500">Register to begin screening and tracking your brain wellness</p>
         </div>
 
         {error && (

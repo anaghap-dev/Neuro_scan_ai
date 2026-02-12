@@ -80,7 +80,7 @@ export default function DoctorSuggestionSystem() {
         id: '1',
         name: 'Dr. Sarah Johnson',
         specialty: 'Neurology',
-        hospital: 'MediPredict Medical Center',
+        hospital: 'NeuroScan Clinical Center',
         location: 'New York, NY',
         rating: 4.9,
         experience: 15,

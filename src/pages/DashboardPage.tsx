@@ -9,36 +9,36 @@ import AIInsightsComponent from '../components/ai/AIInsights';
 const assessmentTypes = [
   {
     id: 'cognitive',
-    name: 'Cognitive Assessment',
+    name: 'Thinking & Memory',
     icon: Brain,
-    description: 'Memory, attention, and processing speed evaluation',
+    description: 'Evaluate recall, concentration, and mental agility',
     duration: '15-20 minutes',
     color: 'blue',
     conditions: ['Alzheimer\'s', 'Dementia']
   },
   {
     id: 'motor',
-    name: 'Motor Function',
+    name: 'Movement Analysis',
     icon: Activity,
-    description: 'Tremor detection and coordination analysis',
+    description: 'Identify tremor patterns and assess coordination',
     duration: '10-15 minutes',
     color: 'teal',
     conditions: ['Parkinson\'s', 'Movement Disorders']
   },
   {
     id: 'speech',
-    name: 'Speech Analysis',
+    name: 'Voice & Language',
     icon: Users,
-    description: 'Voice pattern and speech clarity assessment',
+    description: 'Measure speech rhythm, clarity, and articulation',
     duration: '5-10 minutes',
     color: 'green',
     conditions: ['Various neurological conditions']
   },
   {
     id: 'behavioral',
-    name: 'Behavioral Health',
+    name: 'Mood & Behavior',
     icon: TrendingUp,
-    description: 'Mood and behavioral pattern evaluation',
+    description: 'Assess emotional wellbeing and behavioral trends',
     duration: '10-12 minutes',
     color: 'purple',
     conditions: ['Depression', 'Anxiety', 'Behavioral changes']
@@ -81,7 +81,7 @@ export default function DashboardPage() {
                 Welcome back, {user?.name}
               </h1>
               <p className="text-xl text-slate-500">
-                Monitor your neurological health with AI-powered assessments
+                Track your neurological wellness with our intelligent screening tools
               </p>
             </div>
             <div className="flex space-x-2">
@@ -123,7 +123,7 @@ export default function DashboardPage() {
             <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-slate-500">Total Assessments</p>
+                  <p className="text-sm font-medium text-slate-500">Total Screenings</p>
                   <p className="text-3xl font-bold text-slate-900">{results.length}</p>
                 </div>
                 <CheckCircle2 className="h-12 w-12 text-emerald-500" />
@@ -157,10 +157,10 @@ export default function DashboardPage() {
         {/* Assessment Cards */}
         <div className="mb-8">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-semibold text-slate-900">Available Assessments</h2>
+            <h2 className="text-2xl font-semibold text-slate-900">Screening Modules</h2>
             <div className="flex items-center space-x-2 text-sm text-slate-500">
               <Calendar className="h-4 w-4" />
-              <span>Recommended: Weekly screening</span>
+              <span>Suggested: Screen once a week</span>
             </div>
           </div>
 
@@ -205,7 +205,7 @@ export default function DashboardPage() {
                     {latestResult && (
                       <div className="bg-slate-50 rounded-lg p-3 mb-4">
                         <div className="flex justify-between items-center">
-                          <span className="text-sm text-slate-500">Last completed:</span>
+                          <span className="text-sm text-slate-500">Last run:</span>
                           <span className="text-sm font-medium text-slate-900">
                             {new Date(latestResult.completedAt).toLocaleDateString()}
                           </span>
@@ -221,7 +221,7 @@ export default function DashboardPage() {
                       to={`/assessment/${assessment.id}`}
                       className="w-full bg-gray-900 text-white py-3 px-4 rounded-lg font-medium hover:bg-gray-800 transition-colors flex items-center justify-center space-x-2"
                     >
-                      <span>{latestResult ? 'Retake Assessment' : 'Start Assessment'}</span>
+                      <span>{latestResult ? 'Redo Screening' : 'Begin Screening'}</span>
                       <ArrowRight className="h-4 w-4" />
                     </Link>
                   </div>
@@ -235,7 +235,7 @@ export default function DashboardPage() {
         {results.length > 0 && (
           <div className="bg-white rounded-xl shadow-md border border-slate-200">
             <div className="p-6 border-b border-slate-200">
-              <h2 className="text-2xl font-semibold text-slate-900">Recent Assessment Results</h2>
+              <h2 className="text-2xl font-semibold text-slate-900">Recent Screening Reports</h2>
             </div>
             <div className="p-6">
               <div className="space-y-4">
@@ -247,7 +247,7 @@ export default function DashboardPage() {
                         result.riskLevel === 'moderate' ? 'bg-amber-500' : 'bg-rose-500'
                       }`}></div>
                       <div>
-                        <h3 className="font-medium text-slate-900 capitalize">{result.type} Assessment</h3>
+                        <h3 className="font-medium text-slate-900 capitalize">{result.type} Screening</h3>
                         <p className="text-sm text-slate-500">
                           {new Date(result.completedAt).toLocaleDateString()} • Score: {result.score}/100
                         </p>
@@ -261,7 +261,7 @@ export default function DashboardPage() {
                         to={`/results/${result.id}`}
                         className="text-indigo-600 hover:text-indigo-700 font-medium"
                       >
-                        View Details
+                        See Report
                       </Link>
                     </div>
                   </div>
@@ -274,9 +274,9 @@ export default function DashboardPage() {
         {/* Educational Resources */}
         <div className="mt-8 bg-indigo-900 rounded-xl text-white p-8">
           <div className="text-center">
-            <h2 className="text-2xl font-semibold mb-4">Learn About Neurological Health</h2>
+            <h2 className="text-2xl font-semibold mb-4">Ready to Check In on Your Brain Health?</h2>
             <p className="text-indigo-200 mb-6 max-w-2xl mx-auto">
-              Access educational resources, latest research, and expert insights on maintaining brain health.
+              Browse curated articles, the latest findings, and specialist guidance on preserving cognitive wellness.
             </p>
             <Link
               to="/education"

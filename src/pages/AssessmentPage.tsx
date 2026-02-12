@@ -17,9 +17,9 @@ import { calculateCognitiveScore, calculateMotorScore, calculateSpeechScore, cal
 
 const assessmentData = {
   cognitive: {
-    name: 'Cognitive Assessment',
+    name: 'Thinking & Memory Screening',
     icon: Brain,
-    description: 'Evaluates memory, attention, and processing speed',
+    description: 'Measures recall ability, focus, and mental processing speed',
     questions: [
       {
         id: 1,
@@ -117,9 +117,9 @@ const assessmentData = {
     ]
   },
   motor: {
-    name: 'Motor Function Assessment',
+    name: 'Movement Analysis Screening',
     icon: Activity,
-    description: 'Analyzes tremor, coordination, and movement patterns',
+    description: 'Detects tremor patterns, coordination issues, and motor irregularities',
     questions: [
       {
         id: 1,
@@ -156,9 +156,9 @@ const assessmentData = {
     ]
   },
   speech: {
-    name: 'Speech Analysis',
+    name: 'Voice & Language Screening',
     icon: Users,
-    description: 'Evaluates voice patterns, clarity, and speech timing',
+    description: 'Analyzes vocal clarity, speech rhythm, and articulation patterns',
     questions: [
       {
         id: 1,
@@ -189,9 +189,9 @@ const assessmentData = {
     ]
   },
   behavioral: {
-    name: 'Behavioral Assessment',
+    name: 'Mood & Behavior Screening',
     icon: TrendingUp,
-    description: 'Evaluates mood, behavior patterns, and mental health',
+    description: 'Assesses emotional wellbeing, behavioral trends, and mental resilience',
     questions: [
       {
         id: 1,
@@ -248,12 +248,12 @@ export default function AssessmentPage() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-slate-900 mb-4">Assessment Not Found</h1>
+          <h1 className="text-2xl font-bold text-slate-900 mb-4">Screening Not Found</h1>
           <button
             onClick={() => navigate('/dashboard')}
             className="bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700"
           >
-            Return to Dashboard
+            Back to Overview
           </button>
         </div>
       </div>
@@ -327,24 +327,24 @@ export default function AssessmentPage() {
   const getCognitiveRecommendations = (score: number): string[] => {
     if (score >= 85) {
       return [
-        'Continue regular monitoring with monthly assessments',
-        'Maintain a healthy lifestyle with regular exercise',
-        'Practice brain-training exercises and mental stimulation',
-        'Consider annual comprehensive cognitive evaluations'
+        'Keep tracking your progress with periodic re-screenings',
+        'Stay consistent with physical activity and balanced nutrition',
+        'Engage in mentally stimulating hobbies like puzzles or learning a new skill',
+        'Consider an annual cognitive check-in with your physician'
       ];
     } else if (score >= 70) {
       return [
-        'Increase physical activity and brain training exercises',
-        'Maintain a balanced diet rich in omega-3 fatty acids',
-        'Consider discussing results with your healthcare provider',
-        'Schedule follow-up assessments in 3-6 months'
+        'Introduce daily brain exercises such as memory games or reading',
+        'Focus on omega-3-rich foods and antioxidant-dense meals',
+        'Share this report with your primary care provider for guidance',
+        'Re-screen in 3–6 months to measure any changes'
       ];
     } else {
       return [
-        'Schedule an appointment with your healthcare provider',
-        'Consider comprehensive neurological evaluation',
-        'Bring these results to your medical consultation',
-        'Implement lifestyle modifications as recommended by your doctor'
+        'Book a consultation with a neurologist or your primary care doctor',
+        'Request a thorough cognitive and neurological evaluation',
+        'Print or share this report to discuss at your next appointment',
+        'Follow any lifestyle recommendations your clinician suggests'
       ];
     }
   };
@@ -352,24 +352,24 @@ export default function AssessmentPage() {
   const getMotorRecommendations = (score: number): string[] => {
     if (score >= 85) {
       return [
-        'Continue regular physical activity',
-        'Maintain fine motor skill exercises',
-        'Monitor for any changes in coordination',
-        'Consider regular movement assessments'
+        'Maintain your current exercise routine and active lifestyle',
+        'Continue practicing fine motor tasks like writing or crafts',
+        'Watch for any new changes in balance or dexterity',
+        'Re-screen periodically to stay ahead of any shifts'
       ];
     } else if (score >= 70) {
       return [
-        'Increase physical therapy and coordination exercises',
-        'Consider occupational therapy evaluation',
-        'Practice fine motor skill activities daily',
-        'Discuss results with your healthcare provider'
+        'Add targeted coordination drills to your weekly routine',
+        'Look into occupational therapy for tailored motor exercises',
+        'Dedicate 10–15 minutes daily to fine motor practice',
+        'Review these findings with your healthcare provider'
       ];
     } else {
       return [
-        'Seek immediate evaluation by a neurologist',
-        'Consider comprehensive movement disorder assessment',
-        'Implement safety measures for daily activities',
-        'Follow up with healthcare provider promptly'
+        'Arrange a prompt evaluation with a movement disorder specialist',
+        'Ask about a comprehensive motor function workup',
+        'Take extra precautions to prevent falls during daily tasks',
+        'Follow up with your care team as soon as possible'
       ];
     }
   };
@@ -377,24 +377,24 @@ export default function AssessmentPage() {
   const getSpeechRecommendations = (score: number): string[] => {
     if (score >= 85) {
       return [
-        'Continue regular speech practice',
-        'Maintain vocal exercises and breathing techniques',
-        'Monitor for any changes in speech clarity',
-        'Consider annual speech evaluations'
+        'Keep practicing vocal warm-ups and reading aloud regularly',
+        'Use deep breathing exercises to support vocal control',
+        'Note any gradual changes in voice quality or speech pace',
+        'Schedule a speech check-up annually for peace of mind'
       ];
     } else if (score >= 70) {
       return [
-        'Practice speech exercises daily',
-        'Consider speech therapy evaluation',
-        'Focus on articulation and breathing exercises',
-        'Discuss results with your healthcare provider'
+        'Set aside time each day for structured articulation exercises',
+        'Consider a consultation with a speech-language pathologist',
+        'Work on diaphragmatic breathing to improve vocal projection',
+        'Share this report with your doctor for further guidance'
       ];
     } else {
       return [
-        'Seek immediate speech therapy evaluation',
-        'Consider comprehensive communication assessment',
-        'Implement communication aids if needed',
-        'Follow up with healthcare provider promptly'
+        'Seek a speech-language pathology evaluation without delay',
+        'Ask about a full communication and swallowing assessment',
+        'Explore assistive communication tools if day-to-day speech is affected',
+        'Connect with your healthcare team for a follow-up plan'
       ];
     }
   };
@@ -402,24 +402,24 @@ export default function AssessmentPage() {
   const getBehavioralRecommendations = (score: number): string[] => {
     if (score >= 85) {
       return [
-        'Continue current lifestyle and stress management',
-        'Maintain regular social connections',
-        'Practice mindfulness and relaxation techniques',
-        'Monitor mood and behavior patterns'
+        'Keep up your current stress-management and self-care practices',
+        'Stay connected with friends, family, and community groups',
+        'Try mindfulness, meditation, or journaling for emotional balance',
+        'Track your mood over the coming weeks to spot any changes'
       ];
     } else if (score >= 70) {
       return [
-        'Increase social activities and mental stimulation',
-        'Consider counseling or therapy services',
-        'Implement stress reduction techniques',
-        'Discuss results with your healthcare provider'
+        'Expand your social activities and explore new interests',
+        'Look into talk therapy or counseling for additional support',
+        'Experiment with relaxation techniques like yoga or deep breathing',
+        'Review these results with a mental health professional'
       ];
     } else {
       return [
-        'Seek immediate mental health evaluation',
-        'Consider comprehensive psychological assessment',
-        'Implement crisis intervention if needed',
-        'Follow up with healthcare provider promptly'
+        'Reach out to a mental health professional for a thorough evaluation',
+        'Ask about a comprehensive psychological or psychiatric assessment',
+        'If you feel in crisis, contact a helpline or emergency services immediately',
+        'Schedule a follow-up with your care provider as soon as possible'
       ];
     }
   };
@@ -850,7 +850,7 @@ export default function AssessmentPage() {
                 disabled={!responses[currentQ.id]}
                 className="flex items-center bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {isLastQuestion ? 'Complete Assessment' : 'Next'}
+                {isLastQuestion ? 'Finish Screening' : 'Next'}
                 <ArrowRight className="h-4 w-4 ml-2" />
               </button>
             </div>

@@ -30,36 +30,36 @@ import DoctorSuggestionSystem from '../components/medical/DoctorSuggestionSystem
 const assessmentTypes = [
   {
     id: 'cognitive',
-    name: 'Cognitive Assessment',
+    name: 'Thinking & Memory',
     icon: Brain,
-    description: 'Memory, attention, and processing speed evaluation',
+    description: 'Evaluate recall, concentration, and mental agility',
     duration: '15-20 minutes',
     color: 'blue',
     riskFactors: ['Memory loss', 'Attention deficits', 'Processing speed issues']
   },
   {
     id: 'motor',
-    name: 'Motor Function Test',
+    name: 'Movement Analysis',
     icon: Activity,
-    description: 'Tremor detection and coordination analysis',
+    description: 'Identify tremor patterns and assess coordination',
     duration: '10-15 minutes',
     color: 'green',
     riskFactors: ['Tremors', 'Coordination problems', 'Balance issues']
   },
   {
     id: 'speech',
-    name: 'Speech Analysis',
+    name: 'Voice & Language',
     icon: MessageSquare,
-    description: 'Voice pattern recognition and speech analysis',
+    description: 'Measure speech rhythm, clarity, and vocal patterns',
     duration: '5-10 minutes',
     color: 'purple',
     riskFactors: ['Speech difficulties', 'Voice changes', 'Communication issues']
   },
   {
     id: 'behavioral',
-    name: 'Behavioral Assessment',
+    name: 'Mood & Behavior',
     icon: Users,
-    description: 'Mood, behavior, and cognitive function evaluation',
+    description: 'Assess emotional wellbeing and behavioral trends',
     duration: '20-25 minutes',
     color: 'orange',
     riskFactors: ['Mood changes', 'Behavioral shifts', 'Personality changes']
@@ -117,10 +117,10 @@ export default function PatientDashboard() {
           <div className="flex justify-between items-start">
             <div>
               <h1 className="text-3xl md:text-4xl font-semibold text-slate-900 mb-2">
-                Your Health Dashboard
+                Your Brain Wellness Dashboard
               </h1>
               <p className="text-xl text-slate-500">
-                Monitor your neurological health with AI-powered assessments
+                Track your brain wellness with intelligent screening tools
               </p>
             </div>
             <div className="flex space-x-2">
@@ -162,7 +162,7 @@ export default function PatientDashboard() {
             <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-slate-500">Latest Assessment</p>
+                  <p className="text-sm font-medium text-slate-500">Latest Screening</p>
                   <p className="text-2xl font-semibold text-slate-900">
                     {latestResult?.type?.charAt(0).toUpperCase() + latestResult?.type?.slice(1)}
                   </p>
@@ -188,7 +188,7 @@ export default function PatientDashboard() {
             <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-slate-500">Total Assessments</p>
+                  <p className="text-sm font-medium text-slate-500">Total Screenings</p>
                   <p className="text-2xl font-semibold text-slate-900">{results.length}</p>
                 </div>
                 <div className="p-3 rounded-full bg-indigo-50 text-indigo-600">
@@ -227,7 +227,7 @@ export default function PatientDashboard() {
 
         {/* Assessment Types */}
         <div className="mb-8">
-          <h2 className="text-2xl font-semibold text-slate-900 mb-6">Available Assessments</h2>
+          <h2 className="text-2xl font-semibold text-slate-900 mb-6">Screening Modules</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {assessmentTypes.map((assessment) => (
               <Link
@@ -253,15 +253,15 @@ export default function PatientDashboard() {
         {/* Medical Scans Upload */}
         <div className="mb-8">
           <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
-            <h2 className="text-2xl font-semibold text-slate-900 mb-4">Upload Medical Scans</h2>
+            <h2 className="text-2xl font-semibold text-slate-900 mb-4">Submit Diagnostic Imagery</h2>
             <p className="text-slate-500 mb-6">
-              Upload your MRI, CT, EEG, or other medical scans for AI analysis and doctor consultation.
+              Share your MRI, CT, EEG, or other diagnostic images for intelligent analysis and specialist review.
             </p>
             
             <div className="border-2 border-dashed border-indigo-300 rounded-lg p-8 text-center">
               <Upload className="h-12 w-12 text-slate-300 mx-auto mb-4" />
-              <p className="text-lg font-medium text-slate-900 mb-2">Upload Medical Scans</p>
-              <p className="text-slate-500 mb-4">Support for MRI, CT, EEG, X-Ray, and other medical imaging formats</p>
+              <p className="text-lg font-medium text-slate-900 mb-2">Submit Diagnostic Imagery</p>
+              <p className="text-slate-500 mb-4">Compatible with MRI, CT, EEG, X-Ray, and other clinical imaging formats</p>
               <input
                 type="file"
                 multiple
@@ -282,7 +282,7 @@ export default function PatientDashboard() {
             {/* Uploaded Scans */}
             {uploadedScans.length > 0 && (
               <div className="mt-6">
-                <h3 className="text-lg font-semibold text-slate-900 mb-4">Uploaded Scans</h3>
+                <h3 className="text-lg font-semibold text-slate-900 mb-4">Submitted Images</h3>
                 <div className="space-y-3">
                   {uploadedScans.map((scan) => (
                     <div key={scan.id} className="flex items-center justify-between p-4 bg-slate-50 rounded-lg">
@@ -316,15 +316,15 @@ export default function PatientDashboard() {
           <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
             <div className="flex justify-between items-center mb-6">
               <div>
-                <h2 className="text-2xl font-semibold text-slate-900">Doctor Consultation</h2>
-                <p className="text-slate-500">Get professional medical advice based on your assessment results and scans</p>
+                <h2 className="text-2xl font-semibold text-slate-900">Specialist Guidance</h2>
+                <p className="text-slate-500">Receive expert medical guidance based on your screening results and imagery</p>
               </div>
               <button
                 onClick={() => setShowDoctorConsultation(!showDoctorConsultation)}
                 className="flex items-center px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors"
               >
                 <Stethoscope className="h-4 w-4 mr-2" />
-                {showDoctorConsultation ? 'Hide Consultation' : 'Request Consultation'}
+                {showDoctorConsultation ? 'Hide Guidance' : 'Get Specialist Advice'}
               </button>
             </div>
 
@@ -341,16 +341,16 @@ export default function PatientDashboard() {
 
         {/* Health Tips */}
         <div className="bg-gradient-to-r from-slate-50 to-cyan-50/30 p-6 rounded-xl border border-slate-200">
-          <h2 className="text-2xl font-semibold text-slate-900 mb-4">Health Tips</h2>
+          <h2 className="text-2xl font-semibold text-slate-900 mb-4">Brain Health Insights</h2>
           <div className="grid md:grid-cols-2 gap-6">
             <div className="flex items-start space-x-3">
               <div className="p-2 bg-indigo-50 rounded-lg">
                 <Heart className="h-6 w-6 text-indigo-600" />
               </div>
               <div>
-                <h3 className="font-semibold text-slate-900 mb-1">Regular Exercise</h3>
+                <h3 className="font-semibold text-slate-900 mb-1">Stay Physically Active</h3>
                 <p className="text-slate-500 text-sm">
-                  Physical activity helps maintain brain health and reduces the risk of neurological conditions.
+                  Consistent movement supports cognitive function and lowers the likelihood of neurodegenerative issues.
                 </p>
               </div>
             </div>
@@ -359,9 +359,9 @@ export default function PatientDashboard() {
                 <Shield className="h-6 w-6 text-cyan-600" />
               </div>
               <div>
-                <h3 className="font-semibold text-slate-900 mb-1">Mental Stimulation</h3>
+                <h3 className="font-semibold text-slate-900 mb-1">Challenge Your Mind</h3>
                 <p className="text-slate-500 text-sm">
-                  Keep your brain active with puzzles, reading, and learning new skills.
+                  Engage your brain regularly through problem-solving, reading, and picking up new hobbies.
                 </p>
               </div>
             </div>
@@ -370,9 +370,9 @@ export default function PatientDashboard() {
                 <Zap className="h-6 w-6 text-sky-600" />
               </div>
               <div>
-                <h3 className="font-semibold text-slate-900 mb-1">Quality Sleep</h3>
+                <h3 className="font-semibold text-slate-900 mb-1">Prioritize Rest</h3>
                 <p className="text-slate-500 text-sm">
-                  Aim for 7-9 hours of sleep per night to support brain function and memory consolidation.
+                  Target 7-9 hours of nightly sleep to strengthen neural pathways and enhance memory retention.
                 </p>
               </div>
             </div>
@@ -381,9 +381,9 @@ export default function PatientDashboard() {
                 <Target className="h-6 w-6 text-amber-600" />
               </div>
               <div>
-                <h3 className="font-semibold text-slate-900 mb-1">Regular Monitoring</h3>
+                <h3 className="font-semibold text-slate-900 mb-1">Consistent Check-Ins</h3>
                 <p className="text-slate-500 text-sm">
-                  Take assessments regularly to track changes and catch potential issues early.
+                  Complete screenings on a routine basis to monitor trends and detect concerns at the earliest stage.
                 </p>
               </div>
             </div>

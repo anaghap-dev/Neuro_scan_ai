@@ -6,8 +6,8 @@ const conditions = [
     id: 'alzheimers',
     name: "Alzheimer's Disease",
     icon: Brain,
-    description: 'Progressive brain disorder affecting memory, thinking, and behavior',
-    prevalence: '6.5 million Americans',
+    description: 'A degenerative condition that gradually impairs memory, reasoning, and daily functioning',
+    prevalence: 'Affects roughly 6.5 million people in the U.S.',
     color: 'indigo',
     symptoms: [
       'Memory loss that disrupts daily life',
@@ -35,8 +35,8 @@ const conditions = [
     id: 'parkinsons',
     name: "Parkinson's Disease",
     icon: Activity,
-    description: 'Progressive nervous system disorder affecting movement',
-    prevalence: '1 million Americans',
+    description: 'A chronic neurological disorder that progressively disrupts motor control',
+    prevalence: 'Approximately 1 million people in the U.S.',
     color: 'cyan',
     symptoms: [
       'Tremor, usually in hands',
@@ -64,8 +64,8 @@ const conditions = [
     id: 'stroke',
     name: 'Stroke',
     icon: Heart,
-    description: 'Brain attack caused by interrupted blood supply',
-    prevalence: '795,000 Americans annually',
+    description: 'Occurs when blood flow to a region of the brain is suddenly cut off',
+    prevalence: 'Around 795,000 cases per year in the U.S.',
     color: 'rose',
     symptoms: [
       'Sudden numbness or weakness',
@@ -93,8 +93,8 @@ const conditions = [
     id: 'epilepsy',
     name: 'Epilepsy',
     icon: Brain,
-    description: 'Neurological disorder causing recurrent seizures',
-    prevalence: '3.4 million Americans',
+    description: 'A brain condition characterized by recurring, unprovoked seizures',
+    prevalence: 'Impacts about 3.4 million people in the U.S.',
     color: 'sky',
     symptoms: [
       'Temporary confusion',
@@ -123,54 +123,54 @@ const conditions = [
 const resources = [
   {
     title: 'Alzheimer\'s Association',
-    description: 'Comprehensive resources for patients and families',
+    description: 'Guidance, caregiver support, and the latest research updates',
     url: 'https://www.alz.org',
-    category: 'Organization'
+    category: 'Advocacy'
   },
   {
     title: 'Parkinson\'s Foundation',
-    description: 'Support and education for Parkinson\'s disease',
+    description: 'Educational materials and community support for patients',
     url: 'https://www.parkinson.org',
-    category: 'Organization'
+    category: 'Advocacy'
   },
   {
     title: 'National Institute of Mental Health',
-    description: 'Research and information on brain health',
+    description: 'Federal research initiatives and brain science publications',
     url: 'https://www.nimh.nih.gov',
     category: 'Research'
   },
   {
     title: 'Brain Health Initiative',
-    description: 'Tips and strategies for maintaining brain health',
+    description: 'Practical strategies for long-term cognitive wellness',
     url: 'https://www.brainhealthinitiative.org',
-    category: 'Education'
+    category: 'Wellness'
   }
 ];
 
 const tips = [
   {
     icon: Activity,
-    title: 'Stay Physically Active',
-    description: 'Regular exercise improves blood flow to the brain and promotes new brain cell growth.',
-    tips: ['Aim for 150 minutes of moderate exercise weekly', 'Include both cardio and strength training', 'Try activities like walking, swimming, or dancing']
+    title: 'Move Your Body Daily',
+    description: 'Physical activity boosts cerebral blood flow and encourages neurogenesis.',
+    tips: ['Target at least 150 minutes of moderate movement per week', 'Combine aerobic exercise with resistance training', 'Walking, swimming, and cycling are excellent starting points']
   },
   {
     icon: Brain,
-    title: 'Keep Your Mind Active',
-    description: 'Mental stimulation helps build brain reserves and may delay cognitive decline.',
-    tips: ['Learn new skills or hobbies', 'Do puzzles, crosswords, or brain games', 'Read regularly and engage in discussions']
+    title: 'Challenge Your Brain',
+    description: 'Cognitive engagement strengthens neural pathways and builds resilience against decline.',
+    tips: ['Pick up a new language, instrument, or craft', 'Try puzzles, strategy games, or logic challenges', 'Read widely and join discussion groups']
   },
   {
     icon: Users,
-    title: 'Stay Socially Connected',
-    description: 'Social interaction stimulates brain activity and reduces stress.',
-    tips: ['Maintain relationships with family and friends', 'Join clubs or volunteer organizations', 'Participate in group activities']
+    title: 'Nurture Relationships',
+    description: 'Meaningful social connections lower stress hormones and keep the brain engaged.',
+    tips: ['Schedule regular catch-ups with friends and family', 'Volunteer or join a community group', 'Attend group classes or workshops']
   },
   {
     icon: Heart,
-    title: 'Eat a Healthy Diet',
-    description: 'Proper nutrition supports brain health and cognitive function.',
-    tips: ['Follow a Mediterranean-style diet', 'Eat plenty of fruits and vegetables', 'Include omega-3 rich foods like fish']
+    title: 'Fuel Your Brain Right',
+    description: 'A nutrient-rich diet directly supports cognitive performance and neuroprotection.',
+    tips: ['Emphasize whole grains, leafy greens, and berries', 'Include omega-3 sources like salmon and walnuts', 'Limit processed foods, sugar, and excess sodium']
   }
 ];
 
@@ -194,18 +194,18 @@ export default function EducationPage() {
         {/* Header */}
         <div className="text-center mb-16">
           <h1 className="text-4xl font-semibold text-slate-900 mb-4">
-            Neurological Health Education
+            Brain Health Resource Center
           </h1>
           <p className="text-lg text-slate-500 max-w-3xl mx-auto">
-            Learn about neurological conditions, symptoms, risk factors, and prevention strategies
-            to make informed decisions about your brain health.
+            Explore key neurological conditions, recognize warning signs, and discover
+            evidence-based strategies to protect your cognitive wellbeing.
           </p>
         </div>
 
         {/* Brain Health Tips */}
         <div className="mb-20">
           <h2 className="text-2xl font-semibold text-slate-900 mb-8 text-center">
-            Maintaining Brain Health
+            Everyday Habits for a Healthier Brain
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {tips.map((tip, index) => {
@@ -236,7 +236,7 @@ export default function EducationPage() {
         {/* Conditions Overview */}
         <div className="mb-20">
           <h2 className="text-2xl font-semibold text-slate-900 mb-8 text-center">
-            Understanding Neurological Conditions
+            Condition Deep Dives
           </h2>
 
           {/* Condition Selector */}
@@ -273,7 +273,7 @@ export default function EducationPage() {
                 </div>
               </div>
               <p className="text-sm text-slate-500">
-                <strong className="text-slate-700">Affects:</strong> {selectedCondition.prevalence}
+                <strong className="text-slate-700">Prevalence:</strong> {selectedCondition.prevalence}
               </p>
             </div>
 
@@ -281,9 +281,9 @@ export default function EducationPage() {
             <div className="border-b border-slate-200">
               <div className="flex space-x-8 px-8">
                 {[
-                  { key: 'symptoms', label: 'Symptoms' },
+                  { key: 'symptoms', label: 'Warning Signs' },
                   { key: 'risk', label: 'Risk Factors' },
-                  { key: 'prevention', label: 'Prevention' }
+                  { key: 'prevention', label: 'Protective Steps' }
                 ].map((tab) => (
                   <button
                     key={tab.key}
@@ -304,7 +304,7 @@ export default function EducationPage() {
             <div className="p-8">
               {activeTab === 'symptoms' && (
                 <div>
-                  <h4 className="text-lg font-medium text-slate-900 mb-4">Common Symptoms</h4>
+                  <h4 className="text-lg font-medium text-slate-900 mb-4">Key Warning Signs</h4>
                   <ul className="space-y-3">
                     {selectedCondition.symptoms.map((symptom, index) => (
                       <li key={index} className="flex items-start space-x-3">
@@ -332,7 +332,7 @@ export default function EducationPage() {
 
               {activeTab === 'prevention' && (
                 <div>
-                  <h4 className="text-lg font-medium text-slate-900 mb-4">Prevention Strategies</h4>
+                  <h4 className="text-lg font-medium text-slate-900 mb-4">Protective Measures</h4>
                   <ul className="space-y-3">
                     {selectedCondition.prevention.map((strategy, index) => (
                       <li key={index} className="flex items-start space-x-3">
@@ -350,7 +350,7 @@ export default function EducationPage() {
         {/* External Resources */}
         <div className="mb-20">
           <h2 className="text-2xl font-semibold text-slate-900 mb-8 text-center">
-            Additional Resources
+            Trusted External Sources
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
             {resources.map((resource, index) => (
@@ -371,7 +371,7 @@ export default function EducationPage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center text-indigo-600 hover:text-indigo-700 font-medium text-sm"
                 >
-                  Visit Resource
+                  Go to Site
                   <ExternalLink className="h-3.5 w-3.5 ml-1" />
                 </a>
               </div>
@@ -381,15 +381,15 @@ export default function EducationPage() {
 
         {/* Call to Action */}
         <div className="bg-indigo-900 rounded-xl text-white p-8 text-center">
-          <h2 className="text-2xl font-semibold mb-4">Ready to Start Monitoring?</h2>
+          <h2 className="text-2xl font-semibold mb-4">Ready to Check Your Brain Health?</h2>
           <p className="text-indigo-200 mb-6 max-w-2xl mx-auto font-light">
-            Use our AI-powered assessments to track your neurological health and get personalized insights.
+            Take a guided screening powered by intelligent diagnostics and receive personalized insights in minutes.
           </p>
           <button
             onClick={() => window.location.href = '/register'}
             className="bg-white text-indigo-900 px-8 py-3 rounded-lg font-medium hover:bg-indigo-50 transition-colors"
           >
-            Start Your Assessment
+            Run a Screening
           </button>
         </div>
       </div>

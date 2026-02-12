@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Brain, Menu, X, LogOut, User } from 'lucide-react';
+import { ScanLine, Menu, X, LogOut, User } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 
 export default function Navbar() {
@@ -19,12 +19,11 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16">
           <div className="flex items-center">
-            <Link to="/" className="flex items-center space-x-3">
-              <Brain className="h-9 w-9 text-indigo-700" />
-              <div className="flex flex-col">
-                <span className="text-xl font-semibold text-slate-900">MediPredict</span>
-                <span className="text-xs text-cyan-600 font-medium tracking-wide">Neuro AI</span>
+            <Link to="/" className="flex items-center space-x-2.5">
+              <div className="w-9 h-9 bg-indigo-600 rounded-lg flex items-center justify-center">
+                <ScanLine className="h-5 w-5 text-white" />
               </div>
+              <span className="text-xl font-bold text-slate-900 tracking-tight">Neuro<span className="text-indigo-600">Scan</span></span>
             </Link>
           </div>
 
@@ -36,19 +35,19 @@ export default function Navbar() {
                 {user?.role === 'doctor' ? (
                   <>
                     <Link to="/doctor-dashboard" className="text-slate-600 hover:text-indigo-600 font-medium transition-colors">
-                      Doctor Dashboard
+                      Clinical Panel
                     </Link>
                     <Link to="/education" className="text-slate-600 hover:text-indigo-600 font-medium transition-colors">
-                      Education
+                      Resources
                     </Link>
                   </>
                 ) : (
                   <>
                     <Link to="/patient-dashboard" className="text-slate-600 hover:text-indigo-600 font-medium transition-colors">
-                      Patient Dashboard
+                      My Health
                     </Link>
                     <Link to="/education" className="text-slate-600 hover:text-indigo-600 font-medium transition-colors">
-                      Education
+                      Resources
                     </Link>
                   </>
                 )}
@@ -69,16 +68,16 @@ export default function Navbar() {
             ) : (
               <>
                 <Link to="/education" className="text-slate-600 hover:text-indigo-600 font-medium transition-colors">
-                  Education
+                  Resources
                 </Link>
                 <Link to="/patient-login" className="text-slate-600 hover:text-indigo-600 font-medium transition-colors">
-                  Patient Login
+                  For Patients
                 </Link>
                 <Link to="/doctor-login" className="text-slate-600 hover:text-indigo-600 font-medium transition-colors">
-                  Doctor Login
+                  For Clinicians
                 </Link>
                 <Link to="/register" className="bg-indigo-600 text-white px-5 py-2.5 rounded-lg hover:bg-indigo-700 transition-colors font-medium text-sm">
-                  Get Started
+                  Begin Screening
                 </Link>
               </>
             )}
@@ -112,14 +111,14 @@ export default function Navbar() {
                       className="block px-4 py-3 text-lg font-medium text-slate-600 hover:text-indigo-600"
                       onClick={() => setIsOpen(false)}
                     >
-                      Doctor Dashboard
+                      Clinical Panel
                     </Link>
                     <Link
                       to="/education"
                       className="block px-4 py-3 text-lg font-medium text-slate-600 hover:text-indigo-600"
                       onClick={() => setIsOpen(false)}
                     >
-                      Education
+                      Resources
                     </Link>
                   </>
                 ) : (
@@ -129,14 +128,14 @@ export default function Navbar() {
                       className="block px-4 py-3 text-lg font-medium text-slate-600 hover:text-indigo-600"
                       onClick={() => setIsOpen(false)}
                     >
-                      Patient Dashboard
+                      My Health
                     </Link>
                     <Link
                       to="/education"
                       className="block px-4 py-3 text-lg font-medium text-slate-600 hover:text-indigo-600"
                       onClick={() => setIsOpen(false)}
                     >
-                      Education
+                      Resources
                     </Link>
                   </>
                 )}
@@ -154,28 +153,28 @@ export default function Navbar() {
                   className="block px-4 py-3 text-lg font-medium text-slate-600 hover:text-indigo-600"
                   onClick={() => setIsOpen(false)}
                 >
-                  Education
+                  Resources
                 </Link>
                 <Link
                   to="/patient-login"
                   className="block px-4 py-3 text-lg font-medium text-slate-600 hover:text-indigo-600"
                   onClick={() => setIsOpen(false)}
                 >
-                  Patient Login
+                  For Patients
                 </Link>
                 <Link
                   to="/doctor-login"
                   className="block px-4 py-3 text-lg font-medium text-slate-600 hover:text-indigo-600"
                   onClick={() => setIsOpen(false)}
                 >
-                  Doctor Login
+                  For Clinicians
                 </Link>
                 <Link
                   to="/register"
                   className="block mx-4 mt-2 bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700 transition-colors font-medium text-center"
                   onClick={() => setIsOpen(false)}
                 >
-                  Get Started
+                  Begin Screening
                 </Link>
               </div>
             )}

@@ -32,8 +32,8 @@ export default function LoginPage() {
     <div className="min-h-screen bg-slate-50 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-8">
         <div className="text-center">
-          <h2 className="text-3xl font-semibold text-slate-900 mb-2">Welcome Back</h2>
-          <p className="text-slate-500">Sign in to access your neurological health dashboard</p>
+          <h2 className="text-3xl font-semibold text-slate-900 mb-2">Sign In</h2>
+          <p className="text-slate-500">Access your NeuroScan screening dashboard and results</p>
         </div>
 
         {error && (
@@ -106,7 +106,7 @@ export default function LoginPage() {
 
         <div className="bg-slate-100 border border-slate-200 rounded-lg p-3">
           <p className="text-slate-500 text-center text-xs">
-            Demo mode — use any email and password to sign in
+            Preview mode — enter any credentials to explore the platform
           </p>
         </div>
       </div>

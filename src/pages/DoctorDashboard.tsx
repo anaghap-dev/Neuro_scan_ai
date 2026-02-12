@@ -177,10 +177,10 @@ export default function DoctorDashboard() {
           <div className="flex justify-between items-start">
             <div>
               <h1 className="text-3xl md:text-4xl font-semibold text-slate-900 mb-2">
-                Doctor Dashboard
+                Clinical Overview
               </h1>
               <p className="text-xl text-slate-500">
-                Manage patients and provide neurological consultations
+                Manage cases and conduct neuro screenings
               </p>
             </div>
             <div className="flex space-x-2">
@@ -189,7 +189,7 @@ export default function DoctorDashboard() {
                 className="flex items-center px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors"
               >
                 <Users className="h-4 w-4 mr-2" />
-                {showPatientManagement ? 'Hide Management' : 'Patient Management'}
+                {showPatientManagement ? 'Hide Management' : 'Case Management'}
               </button>
             </div>
           </div>
@@ -200,7 +200,7 @@ export default function DoctorDashboard() {
           <div className="bg-white p-6 rounded-xl shadow-sm border">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-slate-500">Total Patients</p>
+                <p className="text-sm font-medium text-slate-500">Active Cases</p>
                 <p className="text-2xl font-bold text-slate-900">{patients.length}</p>
               </div>
               <div className="p-3 rounded-full bg-indigo-50 text-indigo-600">
@@ -212,7 +212,7 @@ export default function DoctorDashboard() {
           <div className="bg-white p-6 rounded-xl shadow-sm border">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-slate-500">Consultation Requests</p>
+                <p className="text-sm font-medium text-slate-500">Awaiting Review</p>
                 <p className="text-2xl font-bold text-slate-900">{consultationRequests.length}</p>
               </div>
               <div className="p-3 rounded-full bg-amber-50 text-amber-600">
@@ -224,7 +224,7 @@ export default function DoctorDashboard() {
           <div className="bg-white p-6 rounded-xl shadow-sm border">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-slate-500">High Risk Patients</p>
+                <p className="text-sm font-medium text-slate-500">Elevated Risk Cases</p>
                 <p className="text-2xl font-bold text-slate-900">
                   {patients.filter(p => p.riskLevel === 'high').length}
                 </p>
@@ -238,7 +238,7 @@ export default function DoctorDashboard() {
           <div className="bg-white p-6 rounded-xl shadow-sm border">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-slate-500">Completed Consultations</p>
+                <p className="text-sm font-medium text-slate-500">Completed Reviews</p>
                 <p className="text-2xl font-bold text-slate-900">
                   {consultationRequests.filter(c => c.status === 'completed').length}
                 </p>
@@ -266,13 +266,13 @@ export default function DoctorDashboard() {
           <div className="bg-white rounded-xl shadow-sm border">
             <div className="p-6 border-b">
               <div className="flex justify-between items-center">
-                <h2 className="text-2xl font-semibold text-slate-900">Consultation Requests</h2>
+                <h2 className="text-2xl font-semibold text-slate-900">Pending Reviews</h2>
                 <div className="flex space-x-2">
                   <div className="relative">
                     <Search className="h-5 w-5 absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-300" />
                     <input
                       type="text"
-                      placeholder="Search patients..."
+                      placeholder="Search cases..."
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
                       className="pl-10 pr-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
@@ -284,7 +284,7 @@ export default function DoctorDashboard() {
                     className="px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                   >
                     <option value="all">All Risk Levels</option>
-                    <option value="high">High Risk</option>
+                    <option value="high">Elevated Risk</option>
                     <option value="moderate">Moderate Risk</option>
                     <option value="low">Low Risk</option>
                   </select>
@@ -296,8 +296,8 @@ export default function DoctorDashboard() {
               {consultationRequests.length === 0 ? (
                 <div className="text-center py-12">
                   <MessageSquare className="h-12 w-12 text-slate-300 mx-auto mb-4" />
-                  <h3 className="text-lg font-medium text-slate-900 mb-2">No Consultation Requests</h3>
-                  <p className="text-slate-500">Patients will appear here when they request consultations.</p>
+                  <h3 className="text-lg font-medium text-slate-900 mb-2">No Pending Reviews</h3>
+                  <p className="text-slate-500">Cases will appear here when patients request a review.</p>
                 </div>
               ) : (
                 <div className="space-y-4">
@@ -334,7 +334,7 @@ export default function DoctorDashboard() {
 
                         <div className="grid md:grid-cols-2 gap-4 mb-4">
                           <div>
-                            <h4 className="font-medium text-slate-900 mb-2">Assessment Results</h4>
+                            <h4 className="font-medium text-slate-900 mb-2">Screening Results</h4>
                             <div className="space-y-2">
                               {request.assessmentResults.map((result, index) => (
                                 <div key={index} className="flex justify-between items-center p-2 bg-slate-50 rounded">
@@ -355,7 +355,7 @@ export default function DoctorDashboard() {
                           </div>
 
                           <div>
-                            <h4 className="font-medium text-slate-900 mb-2">Medical Scans</h4>
+                            <h4 className="font-medium text-slate-900 mb-2">Diagnostic Imaging</h4>
                             <div className="space-y-2">
                               {request.scans.length > 0 ? (
                                 request.scans.map((scan, index) => (
@@ -377,15 +377,15 @@ export default function DoctorDashboard() {
                             className="flex items-center px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors"
                           >
                             <Stethoscope className="h-4 w-4 mr-2" />
-                            Start Consultation
+                            Begin Review
                           </button>
                           <button className="flex items-center px-4 py-2 bg-slate-600 text-white rounded-lg hover:bg-slate-700 transition-colors">
                             <Eye className="h-4 w-4 mr-2" />
-                            View Details
+                            Open Case
                           </button>
                           <button className="flex items-center px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors">
                             <Download className="h-4 w-4 mr-2" />
-                            Export Report
+                            Download Report
                           </button>
                         </div>
                       </div>

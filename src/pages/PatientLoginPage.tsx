@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Brain, Eye, EyeOff, User, Lock, Heart } from 'lucide-react';
+import { Eye, EyeOff, User, Lock, Brain, Activity, Mic, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 
 export default function PatientLoginPage() {
@@ -37,26 +37,57 @@ export default function PatientLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full space-y-8">
-        {/* Header */}
-        <div className="text-center">
-          <div className="flex justify-center">
-            <div className="p-3 bg-cyan-50 rounded-full">
-              <Heart className="h-10 w-10 text-cyan-600" />
+    <div className="min-h-screen bg-slate-50 flex">
+      {/* Left Panel — Info */}
+      <div className="hidden lg:flex lg:w-5/12 bg-gradient-to-b from-cyan-600 to-cyan-800 text-white p-12 flex-col justify-between">
+        <div>
+          <h2 className="text-2xl font-bold mb-2">NeuroScan</h2>
+          <p className="text-cyan-200 text-sm">Patient Health Portal</p>
+        </div>
+        <div className="space-y-8">
+          <div className="flex items-start space-x-4">
+            <Brain className="h-6 w-6 text-cyan-300 flex-shrink-0 mt-0.5" />
+            <div>
+              <h3 className="font-semibold mb-1">Track Cognitive Health</h3>
+              <p className="text-cyan-200 text-sm">Monitor memory, attention, and mental processing over time</p>
             </div>
           </div>
-          <h2 className="mt-6 text-3xl font-semibold text-slate-900">
-            Patient Portal
-          </h2>
-          <p className="mt-2 text-sm text-slate-500">
-            Access your health dashboard and neurological assessments
-          </p>
+          <div className="flex items-start space-x-4">
+            <Activity className="h-6 w-6 text-cyan-300 flex-shrink-0 mt-0.5" />
+            <div>
+              <h3 className="font-semibold mb-1">Motor Screening</h3>
+              <p className="text-cyan-200 text-sm">Detect tremors and coordination changes early</p>
+            </div>
+          </div>
+          <div className="flex items-start space-x-4">
+            <Mic className="h-6 w-6 text-cyan-300 flex-shrink-0 mt-0.5" />
+            <div>
+              <h3 className="font-semibold mb-1">Voice Analysis</h3>
+              <p className="text-cyan-200 text-sm">AI-powered speech pattern evaluation</p>
+            </div>
+          </div>
+          <div className="flex items-start space-x-4">
+            <ShieldCheck className="h-6 w-6 text-cyan-300 flex-shrink-0 mt-0.5" />
+            <div>
+              <h3 className="font-semibold mb-1">Private & Secure</h3>
+              <p className="text-cyan-200 text-sm">End-to-end encryption keeps your data safe</p>
+            </div>
+          </div>
         </div>
+        <p className="text-cyan-300 text-xs">NeuroScan AI Diagnostics</p>
+      </div>
 
-        {/* Login Form */}
-        <div className="bg-white py-8 px-6 shadow-sm rounded-xl border border-slate-200">
-          <form className="space-y-6" onSubmit={handleSubmit}>
+      {/* Right Panel — Form */}
+      <div className="flex-1 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-md w-full">
+          <div className="mb-8">
+            <h2 className="text-3xl font-bold text-slate-900">Welcome back</h2>
+            <p className="mt-2 text-slate-500">
+              Sign in to view your screening results and health trends
+            </p>
+          </div>
+
+          <form className="space-y-5" onSubmit={handleSubmit}>
             {error && (
               <div className="bg-rose-50 border border-rose-200 text-rose-600 px-4 py-3 rounded-lg text-sm">
                 {error}
@@ -64,8 +95,8 @@ export default function PatientLoginPage() {
             )}
 
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-2">
-                Email Address
+              <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1.5">
+                Email
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -79,13 +110,13 @@ export default function PatientLoginPage() {
                   value={formData.email}
                   onChange={handleChange}
                   className="block w-full pl-10 pr-3 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
-                  placeholder="patient@email.com"
+                  placeholder="you@example.com"
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-slate-700 mb-2">
+              <label htmlFor="password" className="block text-sm font-medium text-slate-700 mb-1.5">
                 Password
               </label>
               <div className="relative">
@@ -119,7 +150,7 @@ export default function PatientLoginPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full flex justify-center py-3 px-4 rounded-lg text-sm font-medium text-white bg-cyan-600 hover:bg-cyan-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              className="w-full flex justify-center py-3 px-4 rounded-lg text-sm font-semibold text-white bg-cyan-600 hover:bg-cyan-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
               {isLoading ? (
                 <div className="flex items-center">
@@ -127,35 +158,31 @@ export default function PatientLoginPage() {
                   Signing in...
                 </div>
               ) : (
-                'Sign in to Patient Portal'
+                'Sign In'
               )}
             </button>
           </form>
 
-          <div className="mt-6 p-3 bg-slate-50 rounded-lg border border-slate-200">
+          <div className="mt-5 p-3 bg-slate-100 rounded-lg">
             <p className="text-xs text-slate-400 text-center">
-              Demo mode — use any email and password to sign in
+              Preview mode — enter any credentials to explore
             </p>
           </div>
 
-          <div className="mt-6 text-center space-y-2">
-            <div className="text-sm text-slate-500">
-              Are you a doctor?{' '}
+          <div className="mt-6 space-y-2 text-center text-sm text-slate-500">
+            <p>
+              Are you a clinician?{' '}
               <Link to="/doctor-login" className="font-medium text-indigo-600 hover:text-indigo-700">
-                Doctor Login
+                Clinician Sign In
               </Link>
-            </div>
-            <div className="text-sm text-slate-500">
-              Don't have an account?{' '}
+            </p>
+            <p>
+              New here?{' '}
               <Link to="/register" className="font-medium text-cyan-600 hover:text-cyan-700">
-                Create Account
+                Create an account
               </Link>
-            </div>
+            </p>
           </div>
-        </div>
-
-        <div className="text-center text-xs text-slate-400">
-          <p>MediPredict Neuro AI — Patient Portal</p>
         </div>
       </div>
     </div>
